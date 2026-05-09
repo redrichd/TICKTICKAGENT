@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TickTick AI Agent</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <!-- Include Marked.js for Markdown parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>TickTick AI Assistant</h1>
+            <p>與 Gemini 協作，自動分析您的任務並同步至 TickTick。</p>
+        </header>
+
+        <div class="chat-container">
+            <div id="chat-history" class="chat-history">
+                <!-- Messages will appear here -->
+                <div class="message system">
+                    <div class="message-content">
+                        你好！我是你的 TickTick 生產力助手。我可以幫你分析最近的任務、重新組織清單，或是給予優化建議。請在下方輸入你的指令。
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <textarea id="prompt-input" placeholder="例如：請幫我分析這週的任務，並根據 MECE 原則建議下週的重點..." rows="3"></textarea>
+                <button id="send-btn" class="btn primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                    發送分析
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Email Sending -->
+    <div id="email-modal" class="modal">
+        <div class="modal-content">
+            <h3>寄送至 TickTick 收件匣</h3>
+            <p>將 AI 產生的結果建立為一個新任務。</p>
+            <input type="text" id="task-subject" placeholder="任務標題 (例如：下週工作優化建議)" />
+            <div class="modal-actions">
+                <button id="cancel-email-btn" class="btn secondary">取消</button>
+                <button id="confirm-email-btn" class="btn primary">確認送出</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
